@@ -67,9 +67,11 @@ public class MacOsPty(
         require(executable.startsWith('/') && '\u0000' !in executable)
         require(arguments.none { '\u0000' in it })
         require(workingDirectory.startsWith('/') && '\u0000' !in workingDirectory)
+        // Codex 0.179 checks TERM_PROGRAM for "kitty" before sending previews to unknown terminals.
+        val program = if (session.graphicsState.storage.enabled) "Kinetica-KittyGraphics" else "Kinetica"
         val env = NSProcessInfo.processInfo.environment.entries.associate { it.key.toString() to it.value.toString() } +
             mapOf("TERM" to "xterm-256color", "COLORTERM" to "truecolor",
-                "TERM_PROGRAM" to "Kinetica", "TERM_PROGRAM_VERSION" to session.terminalVersion.orEmpty()) + environment
+                "TERM_PROGRAM" to program, "TERM_PROGRAM_VERSION" to session.terminalVersion.orEmpty()) + environment
         require(env.all { (k, v) -> k.isNotEmpty() && '=' !in k && '\u0000' !in k && '\u0000' !in v })
         memScoped {
             fun strings(values: List<String>): CPointer<CPointerVar<kotlinx.cinterop.ByteVar>> {

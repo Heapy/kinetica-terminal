@@ -41,8 +41,9 @@ The service accepts existing local folders only; regular files and remote URLs
 are ignored. An empty or invalid selection reports an error through Services.
 Unbundled `./kotlin run` builds do not advertise the Finder service.
 
-The application reports `Kinetica <version>` through XTVERSION and `--version`, and
-sets `TERM_PROGRAM=Kinetica` and `TERM_PROGRAM_VERSION` for new shells. Packaged apps
+The application reports `Kinetica <version>` through XTVERSION and `--version`. New shells
+receive `TERM_PROGRAM=Kinetica-KittyGraphics` so Codex can detect inline image support
+while `TERM` stays `xterm-256color`. `TERM_PROGRAM_VERSION` carries the app version. Packaged apps
 read `CFBundleShortVersionString`; unbundled development runs use `TERMINAL_VERSION`
 in `src/TerminalVersion.kt`. Packaging queries the compiled executable's `--version`
 to write that same version into `Info.plist`, including when using `--skip-build`.

@@ -8,9 +8,11 @@ The JVM target supports headless use and engine tests.
 
 Hosts can set `TerminalSession.terminalVersion` before starting a transport to include
 their application version in the XTVERSION reply (`Kinetica <version>`). It survives
-terminal resets; null preserves the unversioned reply. `MacOsPty` sets `TERM_PROGRAM`
-to `Kinetica` and `TERM_PROGRAM_VERSION` to this version (empty if unknown), replacing
-inherited terminal identity values. Explicit transport environment overrides still win.
+terminal resets; null preserves the unversioned reply. `MacOsPty` sets `TERM_PROGRAM_VERSION`
+to this version (empty if unknown). Create the AppKit view before starting the PTY to
+advertise `TERM_PROGRAM=Kinetica-KittyGraphics` to clients such as Codex that detect
+images by name. With graphics storage disabled at startup, the value is `Kinetica`.
+Explicit transport environment overrides still win.
 
 Terminal bytes never become UI text nodes or reactive cells. A platform view observes
 the session directly; embedders own its mount and disposal. Packed `IntArray` cell storage, recycled lines,
