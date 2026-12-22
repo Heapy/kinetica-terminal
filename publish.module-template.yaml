@@ -2,7 +2,7 @@ settings:
   publishing:
     enabled: true
     group: io.heapy.kinetica
-    version: 0.5.0
+    version: 0.5.1
     publishSources: true
     pom:
       name: Kinetica Terminal

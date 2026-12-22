@@ -6,13 +6,13 @@ AppKit input. Kinetica owns the macOS app shell, menus, tabs, settings and searc
 
 ## Run
 
-Use the included Kotlin Toolchain 0.12.2 wrapper (Kotlin 2.4.10). It provisions
+Use the included Kotlin Toolchain 0.15.0 wrapper (Kotlin 2.5.0). It provisions
 the compiler and dependencies. Native builds require Apple Silicon, macOS and Xcode.
 
-The apps currently consume the **development** Kinetica 0.4.0 artifacts from Maven local,
-including the new `kinetica-application` API. These APIs are not yet available as a
-published framework release. Bootstrap a checkout containing that API once, and repeat
-after changing framework sources. The engine itself needs no framework artifacts; `scripts/engine.sh` selects an isolated engine-only build graph.
+The apps use Kinetica 0.5.0 and its matching compiler plugin from Maven local.
+Bootstrap a clean framework checkout at revision `d9b251197dd67eb4caf87ece0465d7971e3e446e`
+before building the apps. Repeat after changing framework sources.
+The engine builds independently via `scripts/engine.sh`.
 
 ```sh
 bash scripts/bootstrap-kinetica.sh /path/to/kinetica
@@ -112,9 +112,6 @@ node scripts/verify-terminal-decoration-order.mjs
 node scripts/verify-terminal-background.mjs
 node scripts/verify-terminal-surface-limits.mjs
 ```
-
-Version 0.2.0 of the terminal and the new 0.4.0 framework API are local development
-coordinates. This migration does not publish them to Maven Central.
 
 ## Origin and licenses
 
